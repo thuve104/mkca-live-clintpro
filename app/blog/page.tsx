@@ -59,13 +59,6 @@ export default async function BlogPage() {
           Dive into our tournament announcements, tactical insights, and epic stories shaping the North&apos;s chess
           legacy.
         </p>
-
-        <a
-          href="#content"
-          className="w-14 h-20 rounded-full border-2 border-slate-700 flex justify-center p-2 hover:border-chess-accent transition-colors duration-300 group animate-fade-in-up"
-        >
-          <div className="w-1.5 h-4 bg-slate-500 group-hover:bg-chess-accent rounded-full animate-float"></div>
-        </a>
       </header>
 
       {/* Categories / Bento Box Layout */}
