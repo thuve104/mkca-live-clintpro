@@ -70,7 +70,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         )}
 
         <div
-          className="text-slate-300 text-lg leading-relaxed space-y-5 [&_p]:mb-5 [&_strong]:text-white [&_h3]:text-2xl [&_h3]:font-heading [&_h3]:font-bold [&_h3]:text-white [&_h3]:mt-10 [&_h3]:mb-3 [&_a]:text-chess-accent [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_img]:rounded-2xl [&_img]:my-6 [&_img]:w-full [&_img]:object-cover [&_video]:rounded-2xl [&_video]:my-6 [&_video]:w-full"
+          className="text-slate-300 text-lg leading-relaxed space-y-5 [&_p]:mb-5 [&_strong]:text-white [&_h2]:text-3xl [&_h2]:font-heading [&_h2]:font-bold [&_h2]:text-white [&_h2]:mt-16 [&_h2]:mb-5 [&_h3]:text-2xl [&_h3]:font-heading [&_h3]:font-bold [&_h3]:text-white [&_h3]:mt-10 [&_h3]:mb-3 [&_a]:text-chess-accent [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_figure]:my-8 [&_figcaption]:mt-3 [&_figcaption]:text-center [&_figcaption]:text-sm [&_figcaption]:italic [&_figcaption]:text-slate-400 [&_.blog-image-grid]:grid [&_.blog-image-grid]:grid-cols-1 [&_.blog-image-grid]:gap-4 sm:[&_.blog-image-grid]:grid-cols-2 [&_.blog-image-grid_img]:h-full [&_.blog-image-grid_img]:min-h-64 [&_.blog-image-grid_img]:max-h-[34rem] [&_img]:rounded-2xl [&_img]:w-full [&_img]:object-cover [&_.blog-photo_img]:max-h-[42rem] [&_video]:rounded-2xl [&_video]:my-6 [&_video]:w-full"
           dangerouslySetInnerHTML={{ __html: blog.content }}
         />
       </div>
