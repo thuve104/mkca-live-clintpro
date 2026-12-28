@@ -32,8 +32,8 @@ async function seed() {
   const coaches = [
     { name: "DISHANTHAN. V", photo: "/images/coaches/disha.jpg", title: "ARENA INTERNATIONAL MASTER", rating: "1637", email: "dishanthangm@gmail.com", phone: "+94 77 527 3514", external: false, order: 1, createdAt: now, updatedAt: now },
     { name: "THARSIKAN. V", photo: "/images/coaches/tharsi.png", title: "ARENA FEDERATION MASTER", rating: "1527", email: "tharsiktharsikan@gmail.com", phone: "+94 75 317 5528", external: false, order: 2, createdAt: now, updatedAt: now },
-    { name: "KOPITH. V", photo: "https://ui-avatars.com/api/?name=Kopith+V&background=f59e0b&color=030712&size=200", title: "Professional Chess Coach", rating: "", email: "kopith.chess@example.com", phone: "+94 77 123 4567", external: true, order: 3, createdAt: now, updatedAt: now },
-    { name: "KANARASAN. K", photo: "https://ui-avatars.com/api/?name=Kanarasan+K&background=3b82f6&color=030712&size=200", title: "Professional Chess Coach", rating: "", email: "kanarasan.chess@example.com", phone: "+94 76 987 6543", external: true, order: 4, createdAt: now, updatedAt: now },
+    { name: "SABILSHAN. T", photo: "/images/coaches/sabilshan.jpg", title: "Professional Chess Coach", rating: "1413 (FIDE)", email: "", phone: "+94 76 267 1595", external: false, order: 3, createdAt: now, updatedAt: now },
+    { name: "KANARASAN. K", photo: "/images/coaches/kanarasan.jpg", title: "Professional Chess Coach", rating: "", email: "", phone: "+94 77 142 4880", external: false, order: 4, createdAt: now, updatedAt: now },
   ];
   await db.collection("coaches").insertMany(coaches);
   console.log(`Seeded ${coaches.length} coaches`);

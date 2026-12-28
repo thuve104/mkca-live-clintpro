@@ -1,219 +1,122 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHero } from "@/components/PageHero";
 import { PlayerCard } from "@/components/PlayerCard";
 import { QuoteCard } from "@/components/QuoteCard";
+import { Slab, Title } from "@/components/Slab";
 import { StatGrid } from "@/components/StatGrid";
-import {
-  arenaRatingCategories,
-  fideRatingCategories,
-  playerStats,
-  risingStars,
-  titleCategories,
-} from "@/lib/data/players";
-import { getDb } from "@/lib/mongodb";
+import { arenaRatingCategories, fideRatingCategories, playerStats, risingStars, titleCategories } from "@/lib/data/players";
+import { getPlayers } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
-
-async function getPlayers() {
-  try {
-    const db = await getDb();
-    return await db.collection("players").find().sort({ order: 1 }).toArray();
-  } catch {
-    return [];
-  }
-}
 
 export const metadata: Metadata = {
   title: "Rated Players | MKCA",
   description: "Meet MKCA's officially rated chess players — Arena and FIDE titles, ratings, and profiles.",
 };
 
-export default async function RatedPlayersPage() {
-  const playersData = (await getPlayers()) as unknown as { name: string; photo: string; title: string; titleShort: string; subtitle: string; standard: number | null; rapid: number | null; blitz: number | null; fideId: string; arenaProfileUrl: string }[];
+function Ratings({ title, items }: { title: string; items: { name: string; value: string }[] }) {
   return (
-    <>
-      {/* Hero Section */}
-      <section className="relative z-10 pt-40 pb-20 lg:pt-52 lg:pb-32 px-4 text-center flex flex-col items-center">
-        <h1 className="font-heading tracking-wide font-bold text-5xl sm:text-7xl lg:text-8xl mb-6 drop-shadow-2xl">
-          <span className="text-gradient-gold">Rated</span>
-          <br />
-          <span className="text-chess-100">Players</span>
-        </h1>
-        <p className="font-sans text-xl md:text-3xl lg:text-4xl tracking-wide mb-4 max-w-4xl text-chess-100/90 font-light">
-          Our Elite Chess Champions
-        </p>
-        <p className="font-sans text-lg md:text-xl mb-12 max-w-3xl text-slate-400 font-light leading-relaxed">
-          Meet our accomplished players who have earned official ratings through competitive play.
-        </p>
+    <div>
+      <h3 className="h-md mb-3">{title}</h3>
+      <dl>
+        {items.map((item) => (
+          <div key={item.name} className="flex justify-between gap-4 py-3 border-t border-chess-700">
+            <dt>{item.name}</dt>
+            <dd className="font-semibold text-chess-accent">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
 
-        <div className="w-full max-w-5xl mb-4">
-          <h2 className="font-heading tracking-wide text-2xl md:text-3xl mb-4 text-chess-accent text-center">
-            MKCA Elite Players
-          </h2>
-          <p className="mb-8 text-lg text-chess-accent/90 flex flex-col items-center gap-2">
-            <span className="text-center text-base md:text-lg font-semibold">
-              Officially Rated Chess Players from Northern Province
-            </span>
-          </p>
+export default async function RatedPlayersPage() {
+  const players = await getPlayers();
+  return (
+    <main className="light bg-white">
+      <PageHero over="Our elite chess champions" title="Rated players" art="kings" bg="bg2">
+        <p>Meet our accomplished players from the Northern Province, who have earned official ratings through competitive play.</p>
+      </PageHero>
+
+      <section id="rated-players" className="wrap py-16">
+        <Title over="MKCA elite players">Featured players</Title>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+          {players.map((player) => <PlayerCard key={player.name} player={player} />)}
         </div>
       </section>
 
-      {/* Rated Players Section */}
-      <section id="rated-players" className="relative z-10 py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="font-heading tracking-wide text-4xl md:text-5xl font-bold text-center mb-12 text-gradient-gold">
-            Our Rated Players
-          </h2>
-
-          {/* Rating Categories */}
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {titleCategories.map((category) => (
-              <div
-                key={category.title}
-                className="glass-card backdrop-blur-2xl border border-chess-700/50 rounded-[2rem] p-8 text-center transition-transform hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(212,175,55,0.3)]"
-              >
-                <div className="text-6xl mb-4">{category.icon}</div>
-                <h3 className="font-heading tracking-wide text-2xl font-bold text-chess-accent mb-4">{category.title}</h3>
-                <p className="text-chess-100/80 mb-4">{category.label}</p>
-                <div className="text-3xl font-bold text-chess-accent">{category.count}</div>
-                <p className="text-chess-100/60">{category.sub}</p>
+      <Slab>
+        <div className="wrap">
+          <Title>Our titles</Title>
+          <div className="grid md:grid-cols-3 gap-10 mt-10 text-center">
+            {titleCategories.map((c) => (
+              <div key={c.title} className="reveal">
+                <p className="font-heading font-bold text-7xl leading-none text-chess-accent">{c.count}</p>
+                <h3 className="h-md mt-3">{c.title}</h3>
+                <p className="text-slate-300">{c.sub}</p>
               </div>
             ))}
           </div>
+        </div>
+      </Slab>
 
-          {/* Featured Players */}
-          <div className="mb-16">
-            <h3 className="font-heading tracking-wide text-3xl font-bold text-center mb-8 text-chess-accent">
-              Featured Players
-            </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {playersData.map((player) => (
-                <PlayerCard key={player.name} player={player} />
+      <section className="wrap py-14">
+        <Title>Chess rating system</Title>
+        <div className="grid md:grid-cols-2 gap-12 mt-10">
+          <Ratings title="FIDE rating categories" items={fideRatingCategories} />
+          <Ratings title="Arena rating categories" items={arenaRatingCategories} />
+        </div>
+        <h3 className="h-md mt-16 mb-4">MKCA player summary</h3>
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="MKCA player summary">
+          <table className="w-full min-w-[42rem] text-left">
+            <thead>
+              <tr className="border-b-2 border-chess-100">
+                {["Player", "Arena title", "Standard", "Rapid", "Blitz", "FIDE ID"].map((h) => <th key={h} scope="col" className="py-3 pr-4 font-semibold">{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {players.map((p) => (
+                <tr key={p.name} className="border-b border-chess-700">
+                  <th scope="row" className="py-3 pr-4 font-semibold">{p.name}</th>
+                  <td className="pr-4">{p.titleShort}</td>
+                  {[p.standard, p.rapid, p.blitz].map((v, i) => <td key={i} className={`pr-4 ${v === null ? "text-slate-400" : "font-semibold text-chess-accent"}`}>{v ?? "N/A"}</td>)}
+                  <td>{p.fideId}</td>
+                </tr>
               ))}
-            </div>
-          </div>
-
-          {/* Rating System Information */}
-          <div className="glass-card backdrop-blur-2xl border border-chess-700/50 rounded-[2rem] p-8 md:p-12">
-            <h3 className="font-heading tracking-wide text-2xl font-bold text-center mb-8 text-chess-accent">
-              Chess Rating System
-            </h3>
-            <div className="grid md:grid-cols-2 gap-8 mb-8">
-              <div>
-                <h4 className="font-semibold text-chess-100 mb-4">FIDE Rating Categories</h4>
-                <div className="space-y-3">
-                  {fideRatingCategories.map((item) => (
-                    <div key={item.name} className="flex justify-between bg-chess-800/40 rounded-lg p-3">
-                      <span className="text-chess-100">{item.name}</span>
-                      <span className="text-chess-accent font-semibold">{item.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h4 className="font-semibold text-chess-100 mb-4">Arena Rating Categories</h4>
-                <div className="space-y-3">
-                  {arenaRatingCategories.map((item) => (
-                    <div key={item.name} className="flex justify-between bg-chess-800/40 rounded-lg p-3">
-                      <span className="text-chess-100">{item.name}</span>
-                      <span className="text-chess-accent font-semibold">{item.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Player Summary Table */}
-            <div className="bg-chess-800/40 rounded-[1.5rem] p-6">
-              <h4 className="font-semibold text-chess-100 mb-4 text-center">MKCA Player Summary</h4>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-chess-accent/30">
-                      <th className="text-left py-3 px-2 text-chess-accent font-semibold">Player</th>
-                      <th className="text-center py-3 px-2 text-chess-accent font-semibold">Arena Title</th>
-                      <th className="text-center py-3 px-2 text-chess-accent font-semibold">Standard</th>
-                      <th className="text-center py-3 px-2 text-chess-accent font-semibold">Rapid</th>
-                      <th className="text-center py-3 px-2 text-chess-accent font-semibold">Blitz</th>
-                      <th className="text-center py-3 px-2 text-chess-accent font-semibold">FIDE ID</th>
-                    </tr>
-                  </thead>
-                  <tbody className="text-chess-100/80">
-                    {playersData.map((player, i) => (
-                      <tr key={player.name} className={i < playersData.length - 1 ? "border-b border-white/10" : ""}>
-                        <td className="py-3 px-2 font-semibold">{player.name}</td>
-                        <td className="py-3 px-2 text-center text-xs">{player.titleShort}</td>
-                        <td className="py-3 px-2 text-center">
-                          {player.standard === null ? (
-                            <span className="text-chess-100/60">N/A</span>
-                          ) : (
-                            <span className="text-chess-accent font-semibold">{player.standard}</span>
-                          )}
-                        </td>
-                        <td className="py-3 px-2 text-center">
-                          {player.rapid === null ? (
-                            <span className="text-chess-100/60">N/A</span>
-                          ) : (
-                            <span className="text-chess-accent font-semibold">{player.rapid}</span>
-                          )}
-                        </td>
-                        <td className="py-3 px-2 text-center">
-                          {player.blitz === null ? (
-                            <span className="text-chess-100/60">N/A</span>
-                          ) : (
-                            <span className="text-chess-accent font-semibold">{player.blitz}</span>
-                          )}
-                        </td>
-                        <td className="py-3 px-2 text-center">{player.fideId}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-chess-100/60 text-xs mt-4 text-center">
-                All players joined MKCA in June 2025 and represent Sri Lanka (SRI) • Ratings are from Chess Arena
-                platform • FIDE ratings are provisional
-              </p>
-            </div>
-          </div>
+            </tbody>
+          </table>
         </div>
+        <p className="mt-4 text-sm text-slate-400">
+          All players joined MKCA in June 2025 and represent Sri Lanka (SRI). Ratings are from the Chess Arena platform. FIDE ratings are provisional.
+        </p>
       </section>
 
-      {/* Rising Stars Section */}
-      <section id="rising-stars" className="relative z-10 py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="font-heading tracking-wide text-4xl md:text-5xl font-bold text-center mb-16 text-gradient-gold">
-            Rising Stars
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <Slab id="rising-stars" image="bg1">
+        <div className="wrap">
+          <Title>Rising stars</Title>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10 mt-12">
             {risingStars.map((item) => (
-              <div
-                key={item.title}
-                className="glass-card backdrop-blur-xl border border-chess-700/50 rounded-[1.5rem] p-8 text-center transition-transform hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(212,175,55,0.3)]"
-              >
-                <div className="w-16 h-16 bg-chess-accent/20 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <i className={`fas ${item.icon} text-2xl text-chess-accent`}></i>
+              <li key={item.title} className="reveal flex gap-5">
+                <span className="font-heading font-bold text-6xl leading-none text-chess-accent w-10 shrink-0">{item.count}</span>
+                <div>
+                  <h3 className="h-md">{item.title}</h3>
+                  <p className="mt-1 text-slate-300 leading-relaxed">{item.description}</p>
+                  <p className="text-slate-400">{item.label}</p>
                 </div>
-                <h3 className="font-heading tracking-wide text-xl font-bold mb-2 text-chess-100">{item.title}</h3>
-                <p className="text-chess-100/80 leading-relaxed mb-4">{item.description}</p>
-                <div className="text-2xl font-bold text-chess-accent">{item.count}</div>
-                <p className="text-chess-100/60">{item.label}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
-      </section>
+      </Slab>
 
-      {/* Player Statistics Section */}
-      <section className="relative z-10 py-20 px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="font-heading tracking-wide text-4xl md:text-5xl font-bold text-center mb-16 text-gradient-gold">
-            Player Statistics
-          </h2>
-          <StatGrid stats={playerStats.map((s) => ({ value: s.value, label: s.label }))} />
-        </div>
+      <section className="wrap py-14">
+        <Title>Player statistics</Title>
+        <div className="mt-12"><StatGrid stats={playerStats.map((s) => ({ value: s.value, label: s.label }))} /></div>
+        <div className="text-center mt-14"><Link href="/register/academy" className="btn btn-main">Join the academy</Link></div>
       </section>
 
       <QuoteCard quote="Every chess master was once a beginner." cite="Irving Chernev" />
-    </>
+    </main>
   );
 }

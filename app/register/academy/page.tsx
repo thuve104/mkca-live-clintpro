@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { PageHero } from "@/components/PageHero";
 
 export default function AcademyRegisterPage() {
   const [form, setForm] = useState({
@@ -36,17 +37,17 @@ export default function AcademyRegisterPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4">
-        <div className="glass-card border border-chess-700/50 rounded-[2rem] p-8 md:p-12 max-w-md text-center backdrop-blur-2xl">
+      <div className="light min-h-screen bg-white flex items-center justify-center px-4">
+        <div className="glass-card border border-chess-700/50 p-8 md:p-12 max-w-md text-center">
           <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center mx-auto mb-6">
-            <i className="fas fa-check text-emerald-400 text-2xl"></i>
+            <i className="fas fa-check text-emerald-600 text-2xl"></i>
           </div>
-          <h1 className="font-heading text-2xl font-bold text-chess-100 mb-3">Registration Submitted!</h1>
-          <p className="text-chess-100/60 mb-2">
+          <h1 className="font-heading text-3xl font-bold uppercase text-chess-100 mb-3">Registration Submitted!</h1>
+          <p className="text-slate-300 mb-2">
             Thank you for registering <span className="text-chess-accent">{form.player_name}</span> at MKCA.
           </p>
-          <p className="text-chess-100/40 text-sm mb-6">We will contact you with further details about classes and schedule.</p>
-          <Link href="/" className="bg-chess-accent text-gray-950 font-bold px-6 py-3 rounded-xl hover:bg-chess-accentHover transition-colors text-sm inline-flex items-center gap-2">
+          <p className="text-slate-400 text-sm mb-6">We will contact you with further details about classes and schedule.</p>
+          <Link href="/" className="bg-[#dd4522] text-white font-bold px-6 py-3  hover:bg-[#bd3513] transition-colors text-sm inline-flex items-center gap-2">
             <i className="fas fa-home"></i>Back to Home
           </Link>
         </div>
@@ -55,38 +56,33 @@ export default function AcademyRegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4 py-24">
-      <div className="w-full max-w-lg">
-        <div className="glass-card border border-chess-700/50 rounded-[2rem] p-8 md:p-10 backdrop-blur-2xl">
-          <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-chess-accent/15 border border-chess-accent/20 flex items-center justify-center mx-auto mb-4">
-              <i className="fas fa-chess-knight text-chess-accent text-xl"></i>
-            </div>
-            <h1 className="font-heading text-2xl font-bold text-chess-100">Academy Registration</h1>
-            <p className="text-chess-100/50 text-sm mt-1">Join Magical Knight Chess Academy</p>
-          </div>
-
+    <main className="light bg-white">
+      <PageHero over="Chess classes 2027" title="Academy registration" art="knights">
+        <p>Join Magical Knight Chess Academy. Fill in the form and we will contact you about classes and schedule. Only the fields marked * are needed.</p>
+      </PageHero>
+      <div className="wrap max-w-3xl! py-12">
+        <div className="glass-card p-6 md:p-10">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                Player Name <span className="text-red-400">*</span>
+              <label className="block text-base font-medium text-slate-200 mb-1.5">
+                Player Name <span className="text-red-600">*</span>
               </label>
               <input type="text" value={form.player_name} onChange={(e) => set("player_name", e.target.value)}
                 required placeholder="Full name of the player"
-                className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base" />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-chess-100/70 mb-1.5">Age</label>
+                <label className="block text-base font-medium text-slate-200 mb-1.5">Age</label>
                 <input type="number" value={form.age} onChange={(e) => set("age", e.target.value)}
                   placeholder="e.g. 10" min="3" max="80"
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-chess-100/70 mb-1.5">Gender</label>
+                <label className="block text-base font-medium text-slate-200 mb-1.5">Gender</label>
                 <select value={form.gender} onChange={(e) => set("gender", e.target.value)}
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 focus:outline-none focus:border-chess-accent/50 text-sm">
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 focus:outline-none focus:border-chess-accent text-base">
                   <option value="">Select...</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
@@ -96,42 +92,42 @@ export default function AcademyRegisterPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-chess-100/70 mb-1.5">School</label>
+              <label className="block text-base font-medium text-slate-200 mb-1.5">School</label>
               <input type="text" value={form.school} onChange={(e) => set("school", e.target.value)}
                 placeholder="School name"
-                className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base" />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                Parent/Guardian Name <span className="text-red-400">*</span>
+              <label className="block text-base font-medium text-slate-200 mb-1.5">
+                Parent/Guardian Name <span className="text-red-600">*</span>
               </label>
               <input type="text" value={form.parent_name} onChange={(e) => set("parent_name", e.target.value)}
                 required placeholder="Parent or guardian full name"
-                className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base" />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                  Phone <span className="text-red-400">*</span>
+                <label className="block text-base font-medium text-slate-200 mb-1.5">
+                  Phone <span className="text-red-600">*</span>
                 </label>
                 <input type="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)}
                   required placeholder="07X XXX XXXX"
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-chess-100/70 mb-1.5">Email</label>
+                <label className="block text-base font-medium text-slate-200 mb-1.5">Email</label>
                 <input type="email" value={form.email} onChange={(e) => set("email", e.target.value)}
                   placeholder="example@email.com"
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base" />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-chess-100/70 mb-1.5">Chess Experience</label>
+              <label className="block text-base font-medium text-slate-200 mb-1.5">Chess Experience</label>
               <select value={form.experience} onChange={(e) => set("experience", e.target.value)}
-                className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 focus:outline-none focus:border-chess-accent/50 text-sm">
+                className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 focus:outline-none focus:border-chess-accent text-base">
                 <option value="">Select...</option>
                 <option value="Beginner - Never played before">Beginner - Never played before</option>
                 <option value="Beginner - Knows the rules">Beginner - Knows the rules</option>
@@ -142,22 +138,22 @@ export default function AcademyRegisterPage() {
             </div>
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3 text-red-400 text-sm">{error}</div>
+              <div className="bg-red-500/10 border border-red-500/30  px-4 py-3 text-red-600 text-sm">{error}</div>
             )}
 
             <button type="submit" disabled={submitting}
-              className="w-full bg-chess-accent text-gray-950 font-bold py-3.5 rounded-xl hover:bg-chess-accentHover transition-colors disabled:opacity-50 text-sm">
-              {submitting ? "Submitting..." : "Submit Registration"}
+              className="w-full bg-[#dd4522] text-white font-bold py-4  hover:bg-[#bd3513] transition-colors disabled:opacity-50 text-lg">
+              {submitting ? "Sending..." : "Send registration"}
             </button>
           </form>
         </div>
 
-        <p className="text-center text-chess-100/30 text-xs mt-4">
+        <p className="text-center text-slate-400 text-xs mt-4">
           <Link href="/" className="hover:text-chess-accent transition-colors">
             <i className="fas fa-arrow-left mr-1"></i>Back to Home
           </Link>
         </p>
       </div>
-    </div>
+    </main>
   );
 }

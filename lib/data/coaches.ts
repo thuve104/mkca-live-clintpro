@@ -3,7 +3,7 @@ export type Coach = {
   photo: string;
   title: string;
   rating?: string;
-  email: string;
+  email?: string;
   phone: string;
   external?: boolean;
 };
@@ -26,19 +26,16 @@ export const coaches: Coach[] = [
     phone: "+94 75 317 5528",
   },
   {
-    name: "KOPITH. V",
-    photo: "https://ui-avatars.com/api/?name=Kopith+V&background=f59e0b&color=030712&size=200",
+    name: "SABILSHAN. T",
+    photo: "/images/coaches/sabilshan.jpg",
     title: "Professional Chess Coach",
-    email: "kopith.chess@example.com",
-    phone: "+94 77 123 4567",
-    external: true,
+    rating: "1413 (FIDE)",
+    phone: "+94 76 267 1595",
   },
   {
     name: "KANARASAN. K",
-    photo: "https://ui-avatars.com/api/?name=Kanarasan+K&background=3b82f6&color=030712&size=200",
+    photo: "/images/coaches/kanarasan.jpg",
     title: "Professional Chess Coach",
-    email: "kanarasan.chess@example.com",
-    phone: "+94 76 987 6543",
-    external: true,
+    phone: "+94 77 142 4880",
   },
 ];
