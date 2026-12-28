@@ -7,7 +7,8 @@ import { StatGrid } from "@/components/StatGrid";
 import { LiveBoard } from "@/components/chess/LiveBoard";
 import { formatDate, getBlogs, getCoaches, getTournaments, registerLinkFor } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+// Served ready-made and refreshed in the background, so visitors never wait for the database.
+export const revalidate = 60;
 
 const FEATURES = [
   { icon: "fa-graduation-cap", title: "Expert Instruction", description: "Learn from titled coaches with real competitive experience." },

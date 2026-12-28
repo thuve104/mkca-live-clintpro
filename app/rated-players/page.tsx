@@ -8,7 +8,8 @@ import { StatGrid } from "@/components/StatGrid";
 import { arenaRatingCategories, fideRatingCategories, playerStats, risingStars, titleCategories } from "@/lib/data/players";
 import { getPlayers } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+// Served ready-made and refreshed in the background, so visitors never wait for the database.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Rated Players | MKCA",

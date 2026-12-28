@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
@@ -22,6 +23,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     const now = new Date().toISOString();
     const { _id, ...update } = { ...body, updatedAt: now };
     await db.collection("players").updateOne({ _id: new ObjectId(id) }, { $set: update });
+    revalidatePath("/", "layout");
     return NextResponse.json({ success: true });
   } catch (e) {
     return NextResponse.json({ error: String(e) }, { status: 500 });
@@ -33,6 +35,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     const { id } = await params;
     const db = await getDb();
     await db.collection("players").deleteOne({ _id: new ObjectId(id) });
+    revalidatePath("/", "layout");
     return NextResponse.json({ success: true });
   } catch (e) {
     return NextResponse.json({ error: String(e) }, { status: 500 });

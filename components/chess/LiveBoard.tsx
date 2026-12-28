@@ -26,8 +26,17 @@ export function LiveBoard() {
   useEffect(() => {
     // People who ask for less motion keep the still picture.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setTimeout(() => setLive(true), 300);
-    return () => clearTimeout(id);
+    // The still picture is enough at first: fetch the 3D code only once the page itself has loaded.
+    let id: ReturnType<typeof setTimeout>;
+    const start = () => {
+      id = setTimeout(() => setLive(true), 500);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener("load", start);
+    };
   }, []);
 
   return (

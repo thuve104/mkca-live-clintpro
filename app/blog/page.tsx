@@ -6,7 +6,8 @@ import { QuoteCard } from "@/components/QuoteCard";
 import { Slab, Title } from "@/components/Slab";
 import { getBlogs, type BlogView } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+// Served ready-made and refreshed in the background, so visitors never wait for the database.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Blog & Announcements | MKCA",

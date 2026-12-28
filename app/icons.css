@@ -1,0 +1,31 @@
+/* Only the Font Awesome 6.4 (OFL) icons the public pages use. Adding a new icon to a public page?
+   Add it to the subset font and to this list. Admin pages load the full library, which overrides this layer. */
+@font-face { font-family: "MKCA Icons"; font-weight: 900; font-display: block; src: url("./fonts/icons-solid.woff2") format("woff2"); }
+@font-face { font-family: "MKCA Brands"; font-weight: 400; font-display: block; src: url("./fonts/icons-brands.woff2") format("woff2"); }
+@layer base {
+  .fas, .fab { display: inline-block; font-style: normal; font-variant: normal; line-height: 1 !important; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+  .fas { font-family: "MKCA Icons"; font-weight: 900; }
+  .fab { font-family: "MKCA Brands"; font-weight: 400; }
+  .fa-arrow-left::before { content: "\f060"; }
+  .fa-bars::before { content: "\f0c9"; }
+  .fa-calendar-alt::before { content: "\f073"; }
+  .fa-chart-line::before { content: "\f201"; }
+  .fa-check::before { content: "\f00c"; }
+  .fa-check-circle::before { content: "\f058"; }
+  .fa-chess-knight::before { content: "\f441"; }
+  .fa-chess-pawn::before { content: "\f443"; }
+  .fa-clock::before { content: "\f017"; }
+  .fa-facebook-f::before { content: "\f39e"; }
+  .fa-graduation-cap::before { content: "\f19d"; }
+  .fa-home::before { content: "\f015"; }
+  .fa-laptop::before { content: "\f109"; }
+  .fa-map-marker-alt::before { content: "\f3c5"; }
+  .fa-medal::before { content: "\f5a2"; }
+  .fa-pause::before { content: "\f04c"; }
+  .fa-play::before { content: "\f04b"; }
+  .fa-tiktok::before { content: "\e07b"; }
+  .fa-times::before { content: "\f00d"; }
+  .fa-trophy::before { content: "\f091"; }
+  .fa-upload::before { content: "\f093"; }
+  .fa-users::before { content: "\f0c0"; }
+}

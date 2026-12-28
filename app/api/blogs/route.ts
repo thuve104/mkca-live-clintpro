@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 
@@ -22,6 +23,7 @@ export async function POST(req: NextRequest) {
       .replace(/^-|-$/g, "");
     const doc = { ...body, slug, createdAt: now, updatedAt: now };
     const result = await db.collection("blogs").insertOne(doc);
+    revalidatePath("/", "layout");
     return NextResponse.json({ _id: result.insertedId, ...doc }, { status: 201 });
   } catch (e) {
     return NextResponse.json({ error: String(e) }, { status: 500 });

@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBlog } from "@/lib/queries";
+import { getBlog, getBlogs } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+// Served ready-made and refreshed in the background, so visitors never wait for the database.
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  return (await getBlogs()).map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

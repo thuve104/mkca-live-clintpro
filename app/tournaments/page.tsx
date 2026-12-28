@@ -6,7 +6,8 @@ import { PageHero } from "@/components/PageHero";
 import { QuoteCard } from "@/components/QuoteCard";
 import { formatDate, getTournaments, registerLinkFor, type TournamentView } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
+// Served ready-made and refreshed in the background, so visitors never wait for the database.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Tournaments & Championships | MKCA",
