@@ -22,7 +22,8 @@ export default function AdminLoginPage() {
       if (res.ok) {
         router.push("/admin/dashboard");
       } else {
-        setError("Invalid password");
+        const body = await res.json().catch(() => null);
+        setError(body?.error ?? "Login failed");
       }
     } catch {
       setError("Connection error");
