@@ -1,63 +1,68 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AcademyStatus } from "./AcademyStatus";
+
+const LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/tournaments", label: "Tournaments" },
+  { href: "/rated-players", label: "Rated Players" },
+  { href: "/blog", label: "Blog" },
+  { href: "/register/academy", label: "Register" },
+];
+
+const PHONES = [
+  { name: "Tharsikan V.", tel: "+94753175528", label: "+94 75 317 5528" },
+  { name: "Dishanthan V.", tel: "+94775273514", label: "+94 77 527 3514" },
+];
+
+const SOCIAL = [
+  { name: "Facebook", icon: "fa-facebook-f", href: "https://web.facebook.com/magicalknightchessacademykilinochchi" },
+  { name: "TikTok", icon: "fa-tiktok", href: "https://www.tiktok.com/@magical.knight.ch" },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-800 bg-chess-950 relative overflow-hidden z-10">
-      <div className="max-w-7xl mx-auto px-4 py-16 sm:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3 mb-6">
-              <Image
-                src="/images/logo-mark.jpg"
-                alt="MKCA Logo"
-                width={48}
-                height={48}
-                className="w-12 h-12 rounded-full object-cover"
-              />
-              <span className="font-heading font-bold text-2xl text-white">MKCA</span>
-            </Link>
-            <p className="text-slate-400 leading-relaxed max-w-sm">
-              Elevating minds through the royal game of chess. Building the next generation of grandmasters in the
-              Northern Province.
-            </p>
-          </div>
-
+    <footer className="slab end dark-area bg-white !pb-8 -mt-px">
+      <div className="slab-bg" aria-hidden="true" />
+      <div className="wrap">
+        <div className="grid gap-12 md:grid-cols-[1.2fr_1.6fr]" id="contact">
           <div>
-            <h4 className="font-heading text-lg font-bold text-white mb-6">Quick Links</h4>
-            <ul className="space-y-4">
-              <li><Link href="/" className="text-slate-400 hover:text-chess-accent transition-colors">Home</Link></li>
-              <li><Link href="/tournaments" className="text-slate-400 hover:text-chess-accent transition-colors">Tournaments</Link></li>
-              <li><Link href="/rated-players" className="text-slate-400 hover:text-chess-accent transition-colors">Rated Players</Link></li>
-              <li><Link href="/blog" className="text-slate-400 hover:text-chess-accent transition-colors">Blog</Link></li>
-            </ul>
+            <Image src="/images/logo-mark.jpg" alt="Magical Knight Chess Academy" width={88} height={88} className="w-22 h-22 rounded-full mb-5" />
+            <p className="lede !max-w-xs">Chess coaching, tournaments and rated players from Kilinochchi, Northern Province.</p>
           </div>
-
-          <div id="contact">
-            <h4 className="font-heading text-lg font-bold text-white mb-6">Contact Us</h4>
-            <ul className="space-y-4 text-slate-400">
-              <li className="flex items-center gap-3">
-                <i className="fas fa-phone text-chess-accent"></i> +94 75 317 5528 (Tharsikan.V)
-              </li>
-              <li className="flex items-center gap-3">
-                <i className="fas fa-phone text-chess-accent"></i> +94 77 527 3514 (Dishanthan.V)
-              </li>
-              <li className="pt-2">
-                <a
-                  href="https://web.facebook.com/magicalknightchessacademykilinochchi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-white hover:bg-[#1877F2] transition-colors"
-                >
-                  <i className="fab fa-facebook-f"></i>
+          <div className="grid gap-10 sm:grid-cols-2">
+            <div>
+              <h2 className="h-md mb-3">Call us</h2>
+              {PHONES.map((p) => (
+                <a key={p.tel} href={`tel:${p.tel}`} className="block py-1.5 group">
+                  <span className="text-xl font-semibold group-hover:text-chess-accent transition-colors">{p.label}</span>
+                  <span className="block text-slate-400">{p.name}</span>
                 </a>
-              </li>
-            </ul>
+              ))}
+            </div>
+            <div>
+              <h2 className="h-md mb-3">Visit us</h2>
+              <a href="https://maps.app.goo.gl/x7ZbwF4F1dKrmtM37" target="_blank" rel="noopener noreferrer" className="link leading-relaxed">
+                Near Fashion Bee, Thirunagar, Kilinochchi
+              </a>
+              <p className="mt-2 text-slate-300"><AcademyStatus /></p>
+            </div>
           </div>
         </div>
-
-        <div className="mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-center gap-4">
-          <p className="text-slate-500 text-sm">© 2026 MKCA. All rights reserved.</p>
+        <div className="mt-14 pt-6 border-t border-chess-700 flex flex-wrap items-center justify-between gap-5">
+          <nav aria-label="Footer" className="flex flex-wrap items-center text-sm">
+            <span className="pr-4 text-slate-400">© {new Date().getFullYear()} MKCA</span>
+            {LINKS.map((l) => (
+              <Link key={l.href} href={l.href} className="px-4 py-2 border-l border-chess-700 hover:text-chess-accent transition-colors">{l.label}</Link>
+            ))}
+          </nav>
+          <div className="flex gap-3">
+            {SOCIAL.map((x) => (
+              <a key={x.icon} href={x.href} target="_blank" rel="noopener noreferrer" aria-label={`MKCA on ${x.name}`} className="w-11 h-11 grid place-items-center text-xl border-2 border-chess-700 hover:border-chess-accent hover:text-chess-accent transition-colors">
+                <i className={`fab ${x.icon}`} aria-hidden="true"></i>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

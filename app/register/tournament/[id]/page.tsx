@@ -66,18 +66,18 @@ export default function TournamentRegisterPage() {
   };
 
   if (loading) return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center">
+    <div className="light min-h-screen bg-white flex items-center justify-center">
       <div className="text-chess-accent animate-pulse font-heading text-xl">Loading registration form...</div>
     </div>
   );
 
   if (notFound) return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4">
+    <div className="light min-h-screen bg-white flex items-center justify-center px-4">
       <div className="text-center">
         <i className="fas fa-chess-knight text-5xl text-chess-accent/30 mb-4"></i>
         <h1 className="font-heading text-3xl font-bold text-chess-100 mb-4">No Registration Form Available</h1>
-        <p className="text-chess-100/60 mb-6">There is no active registration form for this tournament yet.</p>
-        <Link href="/tournaments" className="bg-chess-accent text-gray-950 font-bold px-6 py-3 rounded-xl hover:bg-chess-accentHover transition-colors text-sm inline-flex items-center gap-2">
+        <p className="text-slate-300 mb-6">There is no active registration form for this tournament yet.</p>
+        <Link href="/tournaments" className="bg-[#dd4522] text-white font-bold px-6 py-3  hover:bg-[#bd3513] transition-colors text-sm inline-flex items-center gap-2">
           <i className="fas fa-arrow-left"></i>Back to Tournaments
         </Link>
       </div>
@@ -85,12 +85,12 @@ export default function TournamentRegisterPage() {
   );
 
   if (!form || !form.active) return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4">
+    <div className="light min-h-screen bg-white flex items-center justify-center px-4">
       <div className="text-center">
-        <i className="fas fa-clock text-5xl text-chess-100/30 mb-4"></i>
+        <i className="fas fa-clock text-5xl text-slate-400 mb-4"></i>
         <h1 className="font-heading text-3xl font-bold text-chess-100 mb-4">Registration Closed</h1>
-        <p className="text-chess-100/60 mb-6">Registration for this tournament is no longer active.</p>
-        <Link href="/tournaments" className="bg-chess-accent text-gray-950 font-bold px-6 py-3 rounded-xl hover:bg-chess-accentHover transition-colors text-sm inline-flex items-center gap-2">
+        <p className="text-slate-300 mb-6">Registration for this tournament is no longer active.</p>
+        <Link href="/tournaments" className="bg-[#dd4522] text-white font-bold px-6 py-3  hover:bg-[#bd3513] transition-colors text-sm inline-flex items-center gap-2">
           <i className="fas fa-arrow-left"></i>Back to Tournaments
         </Link>
       </div>
@@ -98,17 +98,17 @@ export default function TournamentRegisterPage() {
   );
 
   if (submitted) return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4">
-      <div className="glass-card border border-chess-700/50 rounded-[2rem] p-8 md:p-12 max-w-md text-center backdrop-blur-2xl">
+    <div className="light min-h-screen bg-white flex items-center justify-center px-4">
+      <div className="glass-card border border-chess-700/50 p-8 md:p-12 max-w-md text-center">
         <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center mx-auto mb-6">
-          <i className="fas fa-check text-emerald-400 text-2xl"></i>
+          <i className="fas fa-check text-emerald-600 text-2xl"></i>
         </div>
-        <h1 className="font-heading text-2xl font-bold text-chess-100 mb-3">Registration Submitted!</h1>
-        <p className="text-chess-100/60 mb-6">
+        <h1 className="font-heading text-3xl font-bold uppercase text-chess-100 mb-3">Registration Submitted!</h1>
+        <p className="text-slate-300 mb-6">
           Thank you for registering for <span className="text-chess-accent">{form.tournamentTitle}</span>.
         </p>
-        <p className="text-chess-100/40 text-sm mb-6">We will contact you with further details.</p>
-        <Link href="/tournaments" className="bg-chess-accent text-gray-950 font-bold px-6 py-3 rounded-xl hover:bg-chess-accentHover transition-colors text-sm inline-flex items-center gap-2">
+        <p className="text-slate-400 text-sm mb-6">We will contact you with further details.</p>
+        <Link href="/tournaments" className="bg-[#dd4522] text-white font-bold px-6 py-3  hover:bg-[#bd3513] transition-colors text-sm inline-flex items-center gap-2">
           <i className="fas fa-arrow-left"></i>Back to Tournaments
         </Link>
       </div>
@@ -116,53 +116,53 @@ export default function TournamentRegisterPage() {
   );
 
   return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4 py-12">
-      <div className="glass-card border border-chess-700/50 rounded-[2rem] p-8 md:p-10 w-full max-w-lg backdrop-blur-2xl">
+    <div className="light min-h-screen bg-white flex items-center justify-center px-4 py-12">
+      <div className="glass-card border border-chess-700/50 p-8 md:p-10 w-full max-w-lg">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-chess-accent/15 border border-chess-accent/20 flex items-center justify-center mx-auto mb-4">
+          <div className="w-14 h-14  bg-chess-accent/15 border border-chess-accent/20 flex items-center justify-center mx-auto mb-4">
             <i className="fas fa-chess-knight text-chess-accent text-xl"></i>
           </div>
-          <h1 className="font-heading text-2xl font-bold text-chess-100">{form.title}</h1>
-          <p className="text-chess-100/50 text-sm mt-1">{form.tournamentTitle}</p>
+          <h1 className="font-heading text-3xl font-bold uppercase text-chess-100">{form.title}</h1>
+          <p className="text-slate-300 text-sm mt-1">{form.tournamentTitle}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {form.fields.map((field) => (
             <div key={field.id}>
-              <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                {field.label} {field.required && <span className="text-red-400">*</span>}
+              <label className="block text-base font-medium text-slate-200 mb-1.5">
+                {field.label} {field.required && <span className="text-red-600">*</span>}
               </label>
               {field.type === "textarea" ? (
                 <textarea value={values[field.id] || ""} onChange={(e) => set(field.id, e.target.value)}
                   required={field.required} placeholder={field.placeholder} rows={4}
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm resize-y" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base resize-y" />
               ) : field.type === "select" ? (
                 <select value={values[field.id] || ""} onChange={(e) => set(field.id, e.target.value)}
                   required={field.required}
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 focus:outline-none focus:border-chess-accent/50 text-sm">
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 focus:outline-none focus:border-chess-accent text-base">
                   <option value="">Select...</option>
                   {field.options?.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                 </select>
               ) : (
                 <input type={field.type} value={values[field.id] || ""} onChange={(e) => set(field.id, e.target.value)}
                   required={field.required} placeholder={field.placeholder}
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base" />
               )}
             </div>
           ))}
 
           {error && (
-            <div className="bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3 text-red-400 text-sm">{error}</div>
+            <div className="bg-red-500/10 border border-red-500/30  px-4 py-3 text-red-600 text-sm">{error}</div>
           )}
 
           <button type="submit" disabled={submitting}
-            className="w-full bg-chess-accent text-gray-950 font-bold py-3.5 rounded-xl hover:bg-chess-accentHover transition-colors disabled:opacity-50 text-sm">
+            className="w-full bg-[#dd4522] text-white font-bold py-4  hover:bg-[#bd3513] transition-colors disabled:opacity-50 text-lg">
             {submitting ? "Submitting..." : "Submit Registration"}
           </button>
         </form>
 
         <div className="text-center mt-4">
-          <Link href="/tournaments" className="text-chess-100/40 hover:text-chess-accent text-xs transition-colors">
+          <Link href="/tournaments" className="text-slate-400 hover:text-chess-accent text-xs transition-colors">
             <i className="fas fa-arrow-left mr-1"></i>Back to Tournaments
           </Link>
         </div>

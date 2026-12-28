@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 
 interface Field { id: string; label: string; type: string; required: boolean; options: string[]; placeholder: string; }
 interface FormData { _id: string; title: string; tournamentTitle: string; fields: Field[]; active: boolean; }
@@ -9,7 +10,7 @@ interface FormData { _id: string; title: string; tournamentTitle: string; fields
 export default function RegisterPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-chess-950 flex items-center justify-center">
+      <div className="light min-h-screen bg-white flex items-center justify-center">
         <div className="text-chess-accent animate-pulse font-heading text-xl">Loading...</div>
       </div>
     }>
@@ -72,83 +73,87 @@ function RegisterForm() {
   };
 
   if (loading) return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center">
+    <div className="light min-h-screen bg-white flex items-center justify-center">
       <div className="text-chess-accent animate-pulse font-heading text-xl">Loading...</div>
     </div>
   );
 
   if (!formId) return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4">
+    <div className="light min-h-screen bg-white flex items-center justify-center px-4">
       <div className="text-center">
         <i className="fas fa-chess-knight text-5xl text-chess-accent mb-4"></i>
         <h1 className="font-heading text-3xl font-bold text-chess-100 mb-4">MKCA Registration</h1>
-        <p className="text-chess-100/60">No form specified. Please use a valid registration link.</p>
+        <p className="text-slate-300">Choose what you would like to register for.</p>
+        <div className="flex flex-wrap justify-center gap-3 mt-6">
+          <Link href="/register/academy" className="btn btn-main">Join the academy</Link>
+          <Link href="/tournaments" className="btn btn-line">Enter a tournament</Link>
+        </div>
       </div>
     </div>
   );
 
   if (!form || !form.active) return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4">
+    <div className="light min-h-screen bg-white flex items-center justify-center px-4">
       <div className="text-center">
-        <i className="fas fa-clock text-5xl text-chess-100/30 mb-4"></i>
+        <i className="fas fa-clock text-5xl text-slate-400 mb-4"></i>
         <h1 className="font-heading text-3xl font-bold text-chess-100 mb-4">Form Not Available</h1>
-        <p className="text-chess-100/60">This registration form is currently inactive or does not exist.</p>
+        <p className="text-slate-300">This registration form is currently inactive or does not exist.</p>
       </div>
     </div>
   );
 
   if (submitted) return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4">
-      <div className="glass-card border border-chess-700/50 rounded-[2rem] p-8 md:p-12 max-w-md text-center backdrop-blur-2xl">
+    <div className="light min-h-screen bg-white flex items-center justify-center px-4">
+      <div className="glass-card border border-chess-700/50 p-8 md:p-12 max-w-md text-center">
         <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center mx-auto mb-6">
-          <i className="fas fa-check text-emerald-400 text-2xl"></i>
+          <i className="fas fa-check text-emerald-600 text-2xl"></i>
         </div>
-        <h1 className="font-heading text-2xl font-bold text-chess-100 mb-3">Registration Submitted!</h1>
-        <p className="text-chess-100/60 mb-6">Thank you for registering for <span className="text-chess-accent">{form.tournamentTitle}</span>.</p>
-        <p className="text-chess-100/40 text-sm">We will contact you with further details.</p>
+        <h1 className="font-heading text-3xl font-bold uppercase text-chess-100 mb-3">Registration Submitted!</h1>
+        <p className="text-slate-300 mb-6">Thank you for registering for <span className="text-chess-accent">{form.tournamentTitle}</span>.</p>
+        <p className="text-slate-400 text-sm">We will contact you with further details.</p>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4 py-12">
-      <div className="glass-card border border-chess-700/50 rounded-[2rem] p-8 md:p-10 w-full max-w-lg backdrop-blur-2xl">
+    <div className="light min-h-screen bg-white flex items-center justify-center px-4 py-12">
+      <div className="glass-card border border-chess-700/50 p-8 md:p-10 w-full max-w-lg">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-chess-accent/15 border border-chess-accent/20 flex items-center justify-center mx-auto mb-4">
+          <div className="w-14 h-14  bg-chess-accent/15 border border-chess-accent/20 flex items-center justify-center mx-auto mb-4">
             <i className="fas fa-chess-knight text-chess-accent text-xl"></i>
           </div>
-          <h1 className="font-heading text-2xl font-bold text-chess-100">{form.title}</h1>
-          <p className="text-chess-100/50 text-sm mt-1">{form.tournamentTitle}</p>
+          <h1 className="font-heading text-3xl font-bold uppercase text-chess-100">{form.title}</h1>
+          <p className="text-slate-300 text-sm mt-1">{form.tournamentTitle}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {form.fields.map((field) => (
             <div key={field.id}>
-              <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                {field.label} {field.required && <span className="text-red-400">*</span>}
+              <label className="block text-base font-medium text-slate-200 mb-1.5">
+                {field.label} {field.required && <span className="text-red-600">*</span>}
               </label>
               {field.type === "textarea" ? (
                 <textarea value={values[field.id] || ""} onChange={(e) => set(field.id, e.target.value)} required={field.required} placeholder={field.placeholder}
-                  rows={4} className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm resize-y" />
+                  rows={4} className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base resize-y" />
               ) : field.type === "select" ? (
                 <select value={values[field.id] || ""} onChange={(e) => set(field.id, e.target.value)} required={field.required}
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 focus:outline-none focus:border-chess-accent/50 text-sm">
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 focus:outline-none focus:border-chess-accent text-base">
                   <option value="">Select...</option>
                   {field.options?.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                 </select>
               ) : (
                 <input type={field.type} value={values[field.id] || ""} onChange={(e) => set(field.id, e.target.value)} required={field.required} placeholder={field.placeholder}
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base" />
               )}
             </div>
           ))}
 
           {error && (
-            <div className="bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3 text-red-400 text-sm">{error}</div>
+            <div className="bg-red-500/10 border border-red-500/30  px-4 py-3 text-red-600 text-sm">{error}</div>
           )}
 
           <button type="submit" disabled={submitting}
-            className="w-full bg-chess-accent text-gray-950 font-bold py-3.5 rounded-xl hover:bg-chess-accentHover transition-colors disabled:opacity-50 text-sm">
+            className="w-full bg-[#dd4522] text-white font-bold py-4  hover:bg-[#bd3513] transition-colors disabled:opacity-50 text-lg">
             {submitting ? "Submitting..." : "Submit Registration"}
           </button>
         </form>

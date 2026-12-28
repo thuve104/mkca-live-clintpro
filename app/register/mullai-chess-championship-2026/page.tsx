@@ -84,7 +84,7 @@ export default function MullaiChessChampionship2026RegisterPage() {
 
   if (active === null) {
     return (
-      <div className="min-h-screen bg-chess-950 flex items-center justify-center">
+      <div className="light min-h-screen bg-white flex items-center justify-center">
         <div className="text-chess-accent animate-pulse font-heading text-xl">Loading...</div>
       </div>
     );
@@ -92,12 +92,12 @@ export default function MullaiChessChampionship2026RegisterPage() {
 
   if (!active) {
     return (
-      <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4">
+      <div className="light min-h-screen bg-white flex items-center justify-center px-4">
         <div className="text-center">
-          <i className="fas fa-clock text-5xl text-chess-100/30 mb-4"></i>
+          <i className="fas fa-clock text-5xl text-slate-400 mb-4"></i>
           <h1 className="font-heading text-3xl font-bold text-chess-100 mb-4">Registration Closed</h1>
-          <p className="text-chess-100/60 mb-6">Registration for Mullai Chess Championship 2026 is currently closed.</p>
-          <Link href="/tournaments" className="bg-chess-accent text-gray-950 font-bold px-6 py-3 rounded-xl hover:bg-chess-accentHover transition-colors text-sm inline-flex items-center gap-2">
+          <p className="text-slate-300 mb-6">Registration for Mullai Chess Championship 2026 is currently closed.</p>
+          <Link href="/tournaments" className="bg-[#dd4522] text-white font-bold px-6 py-3  hover:bg-[#bd3513] transition-colors text-sm inline-flex items-center gap-2">
             <i className="fas fa-arrow-left"></i>Back to Tournaments
           </Link>
         </div>
@@ -107,17 +107,17 @@ export default function MullaiChessChampionship2026RegisterPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-chess-950 flex items-center justify-center px-4 py-24">
-        <div className="glass-card border border-chess-700/50 rounded-[2rem] p-8 md:p-12 max-w-md text-center backdrop-blur-2xl">
+      <div className="light min-h-screen bg-white flex items-center justify-center px-4 py-24">
+        <div className="glass-card border border-chess-700/50 p-8 md:p-12 max-w-md text-center">
           <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center mx-auto mb-6">
-            <i className="fas fa-check text-emerald-400 text-2xl"></i>
+            <i className="fas fa-check text-emerald-600 text-2xl"></i>
           </div>
-          <h1 className="font-heading text-2xl font-bold text-chess-100 mb-3">Registration Submitted!</h1>
-          <p className="text-chess-100/60 mb-6">
+          <h1 className="font-heading text-3xl font-bold uppercase text-chess-100 mb-3">Registration Submitted!</h1>
+          <p className="text-slate-300 mb-6">
             Thank you for registering for <span className="text-chess-accent">Mullai Chess Championship 2026</span>.
           </p>
-          <p className="text-chess-100/40 text-sm mb-6">We will verify your payment and contact you with further details.</p>
-          <Link href="/tournaments" className="bg-chess-accent text-gray-950 font-bold px-6 py-3 rounded-xl hover:bg-chess-accentHover transition-colors text-sm inline-flex items-center gap-2">
+          <p className="text-slate-400 text-sm mb-6">We will verify your payment and contact you with further details.</p>
+          <Link href="/tournaments" className="bg-[#dd4522] text-white font-bold px-6 py-3  hover:bg-[#bd3513] transition-colors text-sm inline-flex items-center gap-2">
             <i className="fas fa-arrow-left"></i>Back to Tournaments
           </Link>
         </div>
@@ -126,81 +126,81 @@ export default function MullaiChessChampionship2026RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-chess-950 px-4 py-24 flex justify-center">
+    <div className="light min-h-screen bg-white px-4 py-24 flex justify-center">
       <div className="w-full max-w-2xl">
-        <div className="glass-card border border-chess-700/50 rounded-[2rem] p-8 md:p-10 backdrop-blur-2xl">
+        <div className="glass-card border border-chess-700/50 p-8 md:p-10">
           <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-chess-accent/15 border border-chess-accent/20 flex items-center justify-center mx-auto mb-4">
+            <div className="w-14 h-14  bg-chess-accent/15 border border-chess-accent/20 flex items-center justify-center mx-auto mb-4">
               <i className="fas fa-chess-knight text-chess-accent text-xl"></i>
             </div>
             <h1 className="font-heading text-2xl md:text-3xl font-bold text-chess-100">Mullai Chess Championship 2026</h1>
-            <p className="text-chess-100/50 text-sm mt-1">Registration &mdash; Magical Knight Chess Academy</p>
+            <p className="text-slate-300 text-sm mt-1">Registration &mdash; Magical Knight Chess Academy</p>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-8 text-sm">
-            <div className="bg-chess-800/40 rounded-xl p-4">
-              <p className="text-chess-100/40 uppercase text-xs tracking-widest mb-1"><i className="fas fa-calendar-alt mr-1"></i>Date</p>
+            <div className="bg-chess-800/40  p-4">
+              <p className="text-slate-400 uppercase text-xs tracking-widest mb-1"><i className="fas fa-calendar-alt mr-1"></i>Date</p>
               <p className="text-chess-100 font-semibold">16 August 2026</p>
             </div>
-            <div className="bg-chess-800/40 rounded-xl p-4">
-              <p className="text-chess-100/40 uppercase text-xs tracking-widest mb-1"><i className="fas fa-map-marker-alt mr-1"></i>Venue</p>
+            <div className="bg-chess-800/40  p-4">
+              <p className="text-slate-400 uppercase text-xs tracking-widest mb-1"><i className="fas fa-map-marker-alt mr-1"></i>Venue</p>
               <p className="text-chess-100 font-semibold">Mu/Venavil Sri Muruganantha Viddiyalayam</p>
             </div>
           </div>
 
-          <div className="bg-chess-800/30 border border-chess-700/30 rounded-xl p-5 mb-8 text-sm space-y-3">
+          <div className="bg-chess-800/30 border border-chess-700/30  p-5 mb-8 text-sm space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-chess-100/60">Entry Fee</span>
+              <span className="text-slate-300">Entry Fee</span>
               <span className="text-chess-accent font-bold">Rs. 500/-</span>
             </div>
-            <p className="text-chess-100/40 text-xs">
+            <p className="text-slate-400 text-xs">
               Registration deadline: 12 August 2026. An additional Rs. 300/- applies for late registration after this date.
             </p>
             <div className="border-t border-chess-700/30 pt-3">
-              <p className="text-chess-100/60 mb-1">Bank Details</p>
+              <p className="text-slate-300 mb-1">Bank Details</p>
               <p className="text-chess-100">Bank of Ceylon (Kilinochchi Branch)</p>
               <p className="text-chess-100">Account Name: V. Tharsikan</p>
               <p className="text-chess-100">Account Number: 73869077</p>
             </div>
-            <div className="border-t border-chess-700/30 pt-3 text-chess-100/60 text-xs space-y-1">
-              <p><i className="fas fa-check text-emerald-400 mr-1.5"></i>Pay the entry fee before registering.</p>
-              <p><i className="fas fa-check text-emerald-400 mr-1.5"></i>Upload your payment receipt / slip below.</p>
-              <p><i className="fas fa-check text-emerald-400 mr-1.5"></i>Include the player&apos;s full name in the bank transfer reference.</p>
+            <div className="border-t border-chess-700/30 pt-3 text-slate-300 text-xs space-y-1">
+              <p><i className="fas fa-check text-emerald-600 mr-1.5"></i>Pay the entry fee before registering.</p>
+              <p><i className="fas fa-check text-emerald-600 mr-1.5"></i>Upload your payment receipt / slip below.</p>
+              <p><i className="fas fa-check text-emerald-600 mr-1.5"></i>Include the player&apos;s full name in the bank transfer reference.</p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                  First Name <span className="text-red-400">*</span>
+                <label className="block text-base font-medium text-slate-200 mb-1.5">
+                  First Name <span className="text-red-600">*</span>
                 </label>
                 <input type="text" value={form.first_name} onChange={(e) => set("first_name", e.target.value)} required
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 focus:outline-none focus:border-chess-accent text-base" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                  Last Name <span className="text-red-400">*</span>
+                <label className="block text-base font-medium text-slate-200 mb-1.5">
+                  Last Name <span className="text-red-600">*</span>
                 </label>
                 <input type="text" value={form.last_name} onChange={(e) => set("last_name", e.target.value)} required
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 focus:outline-none focus:border-chess-accent text-base" />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                  Date of Birth <span className="text-red-400">*</span>
+                <label className="block text-base font-medium text-slate-200 mb-1.5">
+                  Date of Birth <span className="text-red-600">*</span>
                 </label>
                 <input type="date" value={form.dob} onChange={(e) => set("dob", e.target.value)} required
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 focus:outline-none focus:border-chess-accent text-base" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                  Gender <span className="text-red-400">*</span>
+                <label className="block text-base font-medium text-slate-200 mb-1.5">
+                  Gender <span className="text-red-600">*</span>
                 </label>
                 <select value={form.gender} onChange={(e) => set("gender", e.target.value)} required
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 focus:outline-none focus:border-chess-accent/50 text-sm">
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 focus:outline-none focus:border-chess-accent text-base">
                   <option value="">Select...</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
@@ -210,42 +210,42 @@ export default function MullaiChessChampionship2026RegisterPage() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                  Phone (+94) <span className="text-red-400">*</span>
+                <label className="block text-base font-medium text-slate-200 mb-1.5">
+                  Phone (+94) <span className="text-red-600">*</span>
                 </label>
                 <input type="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} required placeholder="7X XXX XXXX"
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-chess-100/70 mb-1.5">Email</label>
+                <label className="block text-base font-medium text-slate-200 mb-1.5">Email</label>
                 <input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="example@email.com"
-                  className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 placeholder-chess-100/30 focus:outline-none focus:border-chess-accent/50 text-sm" />
+                  className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 placeholder-slate-500 focus:outline-none focus:border-chess-accent text-base" />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                School Name <span className="text-red-400">*</span>
+              <label className="block text-base font-medium text-slate-200 mb-1.5">
+                School Name <span className="text-red-600">*</span>
               </label>
               <input type="text" value={form.school} onChange={(e) => set("school", e.target.value)} required
-                className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 focus:outline-none focus:border-chess-accent/50 text-sm" />
-              <p className="text-chess-100/30 text-xs mt-1.5">A trophy will be awarded to the school with the most participants.</p>
+                className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 focus:outline-none focus:border-chess-accent text-base" />
+              <p className="text-slate-400 text-xs mt-1.5">A trophy will be awarded to the school with the most participants.</p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                Age Category <span className="text-red-400">*</span>
+              <label className="block text-base font-medium text-slate-200 mb-1.5">
+                Age Category <span className="text-red-600">*</span>
               </label>
               <select value={form.age_category} onChange={(e) => set("age_category", e.target.value)} required
-                className="w-full bg-chess-800/60 border border-chess-700/50 rounded-xl px-4 py-3 text-chess-100 focus:outline-none focus:border-chess-accent/50 text-sm">
+                className="w-full bg-chess-950 border border-chess-700  px-4 py-3.5 text-chess-100 focus:outline-none focus:border-chess-accent text-base">
                 <option value="">Select...</option>
                 {AGE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
 
             <div>
-              <span className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                Do you have a FIDE ID? <span className="text-red-400">*</span>
+              <span className="block text-base font-medium text-slate-200 mb-1.5">
+                Do you have a FIDE ID? <span className="text-red-600">*</span>
               </span>
               <div className="flex gap-6">
                 {["Yes", "No"].map((opt) => (
@@ -259,23 +259,23 @@ export default function MullaiChessChampionship2026RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                Upload Payment Slip <span className="text-red-400">*</span>
+              <label className="block text-base font-medium text-slate-200 mb-1.5">
+                Upload Payment Slip <span className="text-red-600">*</span>
               </label>
               <div className="flex items-center gap-3">
                 <input type="file" ref={fileRef} onChange={handleFileChange} accept="image/*,application/pdf" className="hidden" />
                 <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
-                  className="glass-card border border-chess-700/50 text-chess-100 text-sm px-4 py-2.5 rounded-xl hover:bg-white/5 transition-colors disabled:opacity-50">
+                  className="glass-card border border-chess-700/50 text-chess-100 text-sm px-4 py-2.5  hover:bg-white/5 transition-colors disabled:opacity-50">
                   <i className="fas fa-upload mr-2"></i>{uploading ? "Uploading..." : "Choose File"}
                 </button>
-                {paymentSlipUrl && <span className="text-emerald-400 text-xs"><i className="fas fa-check-circle mr-1"></i>Uploaded</span>}
+                {paymentSlipUrl && <span className="text-emerald-600 text-xs"><i className="fas fa-check-circle mr-1"></i>Uploaded</span>}
               </div>
-              <p className="text-chess-100/30 text-xs mt-1.5">Bank of Ceylon, Kilinochchi &mdash; V. Tharsikan &mdash; Account 73869077. Include the player&apos;s full name as the transfer reference.</p>
+              <p className="text-slate-400 text-xs mt-1.5">Bank of Ceylon, Kilinochchi &mdash; V. Tharsikan &mdash; Account 73869077. Include the player&apos;s full name as the transfer reference.</p>
             </div>
 
             <div>
-              <span className="block text-sm font-medium text-chess-100/70 mb-1.5">
-                Interested in buying an academy/event jersey? <span className="text-red-400">*</span>
+              <span className="block text-base font-medium text-slate-200 mb-1.5">
+                Interested in buying an academy/event jersey? <span className="text-red-600">*</span>
               </span>
               <div className="flex gap-6">
                 {["Yes", "No"].map((opt) => (
@@ -288,20 +288,20 @@ export default function MullaiChessChampionship2026RegisterPage() {
               </div>
             </div>
 
-            <label className="flex items-start gap-3 cursor-pointer bg-chess-800/30 border border-chess-700/30 rounded-xl p-4">
+            <label className="flex items-start gap-3 cursor-pointer bg-chess-800/30 border border-chess-700/30  p-4">
               <input type="checkbox" checked={consent1} onChange={(e) => setConsent1(e.target.checked)}
-                className="w-5 h-5 rounded accent-chess-accent mt-0.5 shrink-0" />
-              <span className="text-xs text-chess-100/60 leading-relaxed">
+                className="w-5 h-5  accent-chess-accent mt-0.5 shrink-0" />
+              <span className="text-xs text-slate-300 leading-relaxed">
                 I confirm that all personal information provided in this registration form is my own, true, and correct.
                 I consent to this information being collected, processed, and used for the registration, administration,
                 and related requirements of this event.
               </span>
             </label>
 
-            <label className="flex items-start gap-3 cursor-pointer bg-chess-800/30 border border-chess-700/30 rounded-xl p-4">
+            <label className="flex items-start gap-3 cursor-pointer bg-chess-800/30 border border-chess-700/30  p-4">
               <input type="checkbox" checked={consent2} onChange={(e) => setConsent2(e.target.checked)}
-                className="w-5 h-5 rounded accent-chess-accent mt-0.5 shrink-0" />
-              <span className="text-xs text-chess-100/60 leading-relaxed">
+                className="w-5 h-5  accent-chess-accent mt-0.5 shrink-0" />
+              <span className="text-xs text-slate-300 leading-relaxed">
                 I acknowledge that if requested, I must submit a birth certificate, valid passport, or National Identity
                 Card (NIC) to confirm the player&apos;s age, and that failure to do so may result in denial of
                 participation in the tournament.
@@ -309,18 +309,18 @@ export default function MullaiChessChampionship2026RegisterPage() {
             </label>
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3 text-red-400 text-sm">{error}</div>
+              <div className="bg-red-500/10 border border-red-500/30  px-4 py-3 text-red-600 text-sm">{error}</div>
             )}
 
             <button type="submit" disabled={submitting || uploading}
-              className="w-full bg-chess-accent text-gray-950 font-bold py-3.5 rounded-xl hover:bg-chess-accentHover transition-colors disabled:opacity-50 text-sm">
+              className="w-full bg-[#dd4522] text-white font-bold py-4  hover:bg-[#bd3513] transition-colors disabled:opacity-50 text-lg">
               {submitting ? "Submitting..." : "Register"}
             </button>
           </form>
 
           <div className="border-t border-chess-700/30 mt-8 pt-6 text-center">
-            <p className="text-chess-100/40 text-xs mb-2">Contact for inquiries</p>
-            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-chess-100/60">
+            <p className="text-slate-400 text-xs mb-2">Contact for inquiries</p>
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-slate-300">
               {CONTACT_NUMBERS.map((n) => (
                 <a key={n} href={`tel:${n.replace(/\s/g, "")}`} className="hover:text-chess-accent transition-colors">{n}</a>
               ))}
@@ -328,7 +328,7 @@ export default function MullaiChessChampionship2026RegisterPage() {
           </div>
         </div>
 
-        <p className="text-center text-chess-100/30 text-xs mt-4">
+        <p className="text-center text-slate-400 text-xs mt-4">
           <Link href="/tournaments" className="hover:text-chess-accent transition-colors">
             <i className="fas fa-arrow-left mr-1"></i>Back to Tournaments
           </Link>
