@@ -6,7 +6,7 @@ export function PlayerCard({ player }: { player: Player }) {
   return (
     <article className="reveal group glass-card flex flex-col">
       <div className="relative aspect-square overflow-hidden bg-chess-800">
-        <Image src={player.photo} alt={player.name} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+        <Image src={player.photo} alt={player.name} fill unoptimized={player.photo.startsWith("http")} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
       </div>
       <div className="p-5 flex-1 flex flex-col">
         <h3 className="h-md">{player.name}</h3>
