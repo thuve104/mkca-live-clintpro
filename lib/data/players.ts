@@ -15,8 +15,8 @@ export const players: Player[] = [
   {
     name: "Dishanthan V.",
     photo: "/images/players/disha.jpg",
-    title: "Arena Int'l Master",
-    titleShort: "Arena Int'l Master",
+    title: "Arena Grandmaster",
+    titleShort: "AGM",
     subtitle: "Born: 2003 | Age: 22",
     standard: 1637,
     rapid: 1504,
@@ -27,8 +27,8 @@ export const players: Player[] = [
   {
     name: "Tharsikan V.",
     photo: "/images/players/tharsi-arena.jpg",
-    title: "Arena Fed Master",
-    titleShort: "Arena Fed Master",
+    title: "Arena FIDE Master",
+    titleShort: "AFM",
     subtitle: "MKCA Head Coach",
     standard: 1527,
     rapid: null,
@@ -40,7 +40,7 @@ export const players: Player[] = [
     name: "Karthiheyan S.",
     photo: "/images/players/karthikeyans.jpg",
     title: "Arena FIDE Master",
-    titleShort: "Arena FIDE Master",
+    titleShort: "AFM",
     subtitle: "Rapid Specialist",
     standard: null,
     rapid: 1648,
@@ -52,7 +52,7 @@ export const players: Player[] = [
     name: "Rajina K.",
     photo: "/images/players/r-ratedplay.jpg",
     title: "Arena FIDE Master",
-    titleShort: "Arena FIDE Master",
+    titleShort: "AFM",
     subtitle: "Women's Chess Champion",
     standard: 1502,
     rapid: null,
@@ -62,11 +62,20 @@ export const players: Player[] = [
   },
 ];
 
-export const titleCategories = [
-  { icon: "🏆", title: "Arena International Masters", label: "Arena Title", count: 1, sub: "Elite Player" },
-  { icon: "⭐", title: "Arena FIDE Masters", label: "Arena Title", count: 2, sub: "Advanced Players" },
-  { icon: "🎯", title: "Arena Federation Masters", label: "Arena Title", count: 1, sub: "Federation Player" },
+const ARENA_TITLES = [
+  { one: "Arena Grandmaster", many: "Arena Grandmasters", sub: "Highest Arena title", match: /grand ?master|^agm$/i },
+  { one: "Arena International Master", many: "Arena International Masters", sub: "Elite level", match: /int('l|ernational) master|^aim$/i },
+  // "Arena Federation Master" is the same title under an older name.
+  { one: "Arena FIDE Master", many: "Arena FIDE Masters", sub: "Advanced level", match: /(fide|fed(eration)?) master|^afm$/i },
 ];
+
+/** How many players hold each Arena title, counted from the player list. */
+export function countTitles(players: Player[]) {
+  return ARENA_TITLES.map((t) => {
+    const count = players.filter((p) => t.match.test(p.title?.trim() || p.titleShort?.trim() || "")).length;
+    return { title: count === 1 ? t.one : t.many, count, sub: t.sub };
+  }).filter((t) => t.count > 0);
+}
 
 export const fideRatingCategories = [
   { name: "Grandmaster", value: "2500+" },
@@ -76,9 +85,9 @@ export const fideRatingCategories = [
 ];
 
 export const arenaRatingCategories = [
+  { name: "Arena Grandmaster", value: "Arena Title" },
   { name: "Arena International Master", value: "Arena Title" },
   { name: "Arena FIDE Master", value: "Arena Title" },
-  { name: "Arena Federation Master", value: "Arena Title" },
   { name: "Class Players", value: "1400-1699" },
 ];
 

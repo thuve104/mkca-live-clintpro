@@ -20,8 +20,8 @@ async function seed() {
 
   // Seed Players
   const players = [
-    { name: "Dishanthan V.", photo: "/images/players/disha.jpg", title: "Arena Int'l Master", titleShort: "Arena Int'l Master", subtitle: "Born: 2003 | Age: 22", standard: 1637, rapid: 1504, blitz: 1553, fideId: "9972951", arenaProfileUrl: "https://chessarena.com/profile/887214", order: 1, createdAt: now, updatedAt: now },
-    { name: "Tharsikan V.", photo: "/images/players/tharsi-arena.jpg", title: "Arena Fed Master", titleShort: "Arena Fed Master", subtitle: "MKCA Head Coach", standard: 1527, rapid: null, blitz: 1403, fideId: "29994934", arenaProfileUrl: "https://chessarena.com/profile/890486", order: 2, createdAt: now, updatedAt: now },
+    { name: "Dishanthan V.", photo: "/images/players/disha.jpg", title: "Arena Grandmaster", titleShort: "AGM", subtitle: "Born: 2003 | Age: 22", standard: 1637, rapid: 1504, blitz: 1553, fideId: "9972951", arenaProfileUrl: "https://chessarena.com/profile/887214", order: 1, createdAt: now, updatedAt: now },
+    { name: "Tharsikan V.", photo: "/images/players/tharsi-arena.jpg", title: "Arena FIDE Master", titleShort: "AFM", subtitle: "MKCA Head Coach", standard: 1527, rapid: null, blitz: 1403, fideId: "29994934", arenaProfileUrl: "https://chessarena.com/profile/890486", order: 2, createdAt: now, updatedAt: now },
     { name: "Karthiheyan S.", photo: "/images/players/karthikeyans.jpg", title: "Arena FIDE Master", titleShort: "Arena FIDE Master", subtitle: "Rapid Specialist", standard: null, rapid: 1648, blitz: 1491, fideId: "80851312", arenaProfileUrl: "https://chessarena.com/profile/923552", order: 3, createdAt: now, updatedAt: now },
     { name: "Rajina K.", photo: "/images/players/r-ratedplay.jpg", title: "Arena FIDE Master", titleShort: "Arena FIDE Master", subtitle: "Women's Chess Champion", standard: 1502, rapid: null, blitz: null, fideId: "9987215", arenaProfileUrl: "https://chessarena.com/profile/941145", order: 4, createdAt: now, updatedAt: now },
   ];
@@ -30,8 +30,8 @@ async function seed() {
 
   // Seed Coaches
   const coaches = [
-    { name: "DISHANTHAN. V", photo: "/images/coaches/disha.jpg", title: "ARENA INTERNATIONAL MASTER", rating: "1637", email: "dishanthangm@gmail.com", phone: "+94 77 527 3514", external: false, order: 1, createdAt: now, updatedAt: now },
-    { name: "THARSIKAN. V", photo: "/images/coaches/tharsi.png", title: "ARENA FEDERATION MASTER", rating: "1527", email: "tharsiktharsikan@gmail.com", phone: "+94 75 317 5528", external: false, order: 2, createdAt: now, updatedAt: now },
+    { name: "DISHANTHAN. V", photo: "/images/coaches/disha.jpg", title: "ARENA GRANDMASTER", rating: "1637", email: "dishanthangm@gmail.com", phone: "+94 77 527 3514", external: false, order: 1, createdAt: now, updatedAt: now },
+    { name: "THARSIKAN. V", photo: "/images/coaches/tharsi.png", title: "ARENA FIDE MASTER", rating: "1527", email: "tharsiktharsikan@gmail.com", phone: "+94 75 317 5528", external: false, order: 2, createdAt: now, updatedAt: now },
     { name: "SABILSHAN. T", photo: "/images/coaches/sabilshan.jpg", title: "Professional Chess Coach", rating: "1413 (FIDE)", email: "", phone: "+94 76 267 1595", external: false, order: 3, createdAt: now, updatedAt: now },
     { name: "KANARASAN. K", photo: "/images/coaches/kanarasan.jpg", title: "Professional Chess Coach", rating: "", email: "", phone: "+94 77 142 4880", external: false, order: 4, createdAt: now, updatedAt: now },
   ];

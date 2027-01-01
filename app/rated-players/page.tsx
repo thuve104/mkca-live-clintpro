@@ -5,7 +5,7 @@ import { PlayerCard } from "@/components/PlayerCard";
 import { QuoteCard } from "@/components/QuoteCard";
 import { Slab, Title } from "@/components/Slab";
 import { StatGrid } from "@/components/StatGrid";
-import { arenaRatingCategories, fideRatingCategories, playerStats, risingStars, titleCategories } from "@/lib/data/players";
+import { arenaRatingCategories, countTitles, fideRatingCategories, playerStats, risingStars } from "@/lib/data/players";
 import { getPlayers } from "@/lib/queries";
 
 // Served ready-made and refreshed in the background, so visitors never wait for the database.
@@ -34,6 +34,20 @@ function Ratings({ title, items }: { title: string; items: { name: string; value
 
 export default async function RatedPlayersPage() {
   const players = await getPlayers();
+  const titles = countTitles(players);
+  const rated = players.filter((p) => p.standard);
+  const counts: Record<string, number> = {
+    "Arena Rated Players": players.length,
+    "Arena Masters": titles.reduce((sum, t) => sum + t.count, 0),
+    "Multi-Format Players": players.filter((p) => p.standard && p.rapid && p.blitz).length,
+    "FIDE Registered": players.filter((p) => p.fideId).length,
+    "Online Champions": players.length,
+  };
+  const stats = [
+    { value: String(players.length), label: playerStats[0].label },
+    { value: rated.length ? String(Math.round(rated.reduce((sum, p) => sum + Number(p.standard), 0) / rated.length)) : playerStats[1].value, label: "Average standard rating of our players" },
+    playerStats[2],
+  ];
   return (
     <main className="light bg-white">
       <PageHero over="Our elite chess champions" title="Rated players" art="kings" bg="bg2">
@@ -51,7 +65,7 @@ export default async function RatedPlayersPage() {
         <div className="wrap">
           <Title>Our titles</Title>
           <div className="grid md:grid-cols-3 gap-10 mt-10 text-center">
-            {titleCategories.map((c) => (
+            {titles.map((c) => (
               <div key={c.title} className="reveal">
                 <p className="font-heading font-bold text-7xl leading-none text-chess-accent">{c.count}</p>
                 <h3 className="h-md mt-3">{c.title}</h3>
@@ -99,7 +113,7 @@ export default async function RatedPlayersPage() {
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10 mt-12">
             {risingStars.map((item) => (
               <li key={item.title} className="reveal flex gap-5">
-                <span className="font-heading font-bold text-6xl leading-none text-chess-accent w-10 shrink-0">{item.count}</span>
+                <span className="font-heading font-bold text-6xl leading-none text-chess-accent w-10 shrink-0">{counts[item.title] ?? item.count}</span>
                 <div>
                   <h3 className="h-md">{item.title}</h3>
                   <p className="mt-1 text-slate-300 leading-relaxed">{item.description}</p>
@@ -113,7 +127,7 @@ export default async function RatedPlayersPage() {
 
       <section className="wrap py-14">
         <Title>Player statistics</Title>
-        <div className="mt-12"><StatGrid stats={playerStats.map((s) => ({ value: s.value, label: s.label }))} /></div>
+        <div className="mt-12"><StatGrid stats={stats} /></div>
         <div className="text-center mt-14"><Link href="/register/academy" className="btn btn-main">Join the academy</Link></div>
       </section>
 

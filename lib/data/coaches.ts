@@ -12,7 +12,7 @@ export const coaches: Coach[] = [
   {
     name: "DISHANTHAN. V",
     photo: "/images/coaches/disha.jpg",
-    title: "ARENA INTERNATIONAL MASTER",
+    title: "ARENA GRANDMASTER",
     rating: "1637",
     email: "dishanthangm@gmail.com",
     phone: "+94 77 527 3514",
@@ -20,7 +20,7 @@ export const coaches: Coach[] = [
   {
     name: "THARSIKAN. V",
     photo: "/images/coaches/tharsi.png",
-    title: "ARENA FEDERATION MASTER",
+    title: "ARENA FIDE MASTER",
     rating: "1527",
     email: "tharsiktharsikan@gmail.com",
     phone: "+94 75 317 5528",
